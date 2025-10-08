@@ -11,6 +11,52 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+		/* Minimal styles for custom language switcher */
+		.language-switcher {
+			position: fixed;
+			top: 1rem;
+			right: 1rem;
+			z-index: 1000;
+		}
+		.language-toggle {
+			background: transparent;
+			border: none;
+			padding: 0;
+			cursor: pointer;
+			box-shadow:none;
+			height: 2rem;
+			float: right;
+		}
+		.language-toggle:hover {
+			box-shadow:none;
+		}
+		.language-toggle img {
+			display: block;
+			width: 2rem;
+			height: 1.8rem; 
+		}
+		.language-list {
+			list-style: none;
+			margin: 2.2rem 0 0 0;
+			padding: 6px;
+			background: rgba(255, 255, 255, 0.096);
+			/*border: 1px solid #ccc;*/
+			/*box-shadow: 0 4px 12px rgba(0,0,0,0.08);*/
+			border-radius: 6px;
+			min-width: 120px;
+		}
+		.language-list li {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 6px 8px;
+			cursor: pointer;
+		}
+		.language-list li:hover,
+		.language-list li[aria-selected="true"] { background: #eef; }
+		.language-list img { width: 2rem; height: 1.8rem; }
+		</style>
 	</head>
 	<body class="is-preload">
 
@@ -343,13 +389,14 @@
 
 			</div>
 
-		<!-- Language Switcher -->
-		<div id="language-switcher" style="position: fixed; top: 10px; right: 10px; z-index: 1000;">
-			<select id="language-select" style="padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
-				<option value="en">English</option>
-				<option value="es">Español</option>
-				<option value="de">Deutsch</option>
-			</select>
+		<!-- Language Switcher (custom, shows single flag and dropdown) -->
+		<div id="language-switcher" class="language-switcher" aria-label="Language switcher">
+			<button id="language-toggle" class="language-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+				<img id="current-flag" src="images/flags/en.png" alt="English"/>
+			</button>
+			<ul id="language-list" class="language-list" role="listbox" tabindex="-1" hidden>
+				<!-- list populated by JS -->
+			</ul>
 		</div>
 
 		<!-- Scripts -->
@@ -363,33 +410,135 @@
 			<script src="assets/js/i18next.min.js"></script>
 			<script src="assets/js/i18nextHttpBackend.min.js"></script>
 <script>
-  // Initialize i18next with backend plugin
-  i18next
-    .use(i18nextHttpBackend)
-    .init({
-      lng: 'en', // Default language
-      debug: true,
-      backend: {
-        loadPath: 'assets/locales/{{lng}}.json' // Path to translation files
-      }
-    }, function(err, t) {
-      if (err) return console.error('i18next initialization error:', err);
-      // Update content
-      document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        el.innerHTML = i18next.t(el.getAttribute('data-i18n'));
-      });
-    });
+	// Languages we support and their metadata
+	(function() {
+		const languages = [
+			{ code: 'en', name: 'English', flag: 'images/flags/en.png' },
+			{ code: 'es', name: 'Español', flag: 'images/flags/es.png' },
+			{ code: 'de', name: 'Deutsch', flag: 'images/flags/de.png' }
+		];
 
-  // Language switcher functionality
-  document.getElementById('language-select').addEventListener('change', function() {
-    const selectedLang = this.value;
-    i18next.changeLanguage(selectedLang, function(err, t) {
-      if (err) return console.error('Something went wrong changing language:', err);
-      document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        el.innerHTML = i18next.t(el.getAttribute('data-i18n'));
-      });
-    });
-  });
+		const storageKey = 'siteLanguage';
+
+		function renderPage() {
+			document.querySelectorAll('[data-i18n]').forEach(function(el) {
+				const key = el.getAttribute('data-i18n');
+				el.innerHTML = i18next.t(key);
+			});
+		}
+
+		// Initialize i18next with backend plugin and correct path to locales folder
+		i18next
+			.use(i18nextHttpBackend)
+			.init({
+				lng: localStorage.getItem(storageKey) || 'en',
+				debug: false,
+				backend: { loadPath: 'locales/{{lng}}.json' }
+			}, function(err, t) {
+				if (err) return console.error('i18next initialization error:', err);
+				renderPage();
+				populateLanguageList();
+				updateCurrentFlag(i18next.language || 'en');
+			});
+
+		// Elements
+		const toggle = document.getElementById('language-toggle');
+		const list = document.getElementById('language-list');
+		const currentFlag = document.getElementById('current-flag');
+
+		function populateLanguageList() {
+				try {
+					// Re-acquire list element in case DOM was changed
+					const ul = document.querySelector('#language-list');
+					if (!ul) { console.error('populateLanguageList: language list element not found'); return; }
+					ul.innerHTML = '';
+					const current = (i18next && i18next.language) || localStorage.getItem(storageKey) || 'en';
+					console.debug('populateLanguageList: current language =', current);
+					let added = 0;
+					languages.forEach(lang => {
+						console.debug('consider language', lang.code);
+						if (lang.code === current) return; // don't show current in list
+						const li = document.createElement('li');
+						li.setAttribute('role', 'option');
+						li.setAttribute('data-lang', lang.code);
+						li.tabIndex = 0;
+						li.innerHTML = '<img src="' + lang.flag + '" alt="' + lang.name + '" /> <span>' + lang.name + '</span>';
+						li.addEventListener('click', onSelectLanguage);
+						li.addEventListener('keydown', function(e) {
+							if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectLanguage.call(this, e); }
+						});
+						ul.appendChild(li);
+						added++;
+					});
+					console.debug('populateLanguageList: added', added, 'items');
+				} catch (ex) {
+					console.error('populateLanguageList error', ex);
+				}
+		}
+
+		function onSelectLanguage(e) {
+			const code = this.getAttribute('data-lang');
+			if (!code) return;
+			i18next.changeLanguage(code, function(err, t) {
+				if (err) return console.error('Error changing language', err);
+				localStorage.setItem(storageKey, code);
+				renderPage();
+				updateCurrentFlag(code);
+				closeList();
+				populateLanguageList();
+			});
+		}
+
+		function updateCurrentFlag(code) {
+			const lang = languages.find(l => l.code === code) || languages[0];
+			currentFlag.src = lang.flag;
+			currentFlag.alt = lang.name;
+			toggle.setAttribute('aria-label', 'Select language, current: ' + lang.name);
+		}
+
+		function openList() {
+			list.hidden = false;
+			toggle.setAttribute('aria-expanded', 'true');
+			// focus first item
+			const first = list.querySelector('li');
+			if (first) first.focus();
+			// click outside to close
+			document.addEventListener('click', onDocClick);
+		}
+
+		function closeList() {
+			list.hidden = true;
+			toggle.setAttribute('aria-expanded', 'false');
+			document.removeEventListener('click', onDocClick);
+		}
+
+		function onDocClick(e) {
+			if (!document.getElementById('language-switcher').contains(e.target)) {
+				closeList();
+			}
+		}
+
+		toggle.addEventListener('click', function(e) {
+			e.stopPropagation();
+			// Always (re)populate before opening so the list is fresh even if init didn't run
+			try { populateLanguageList(); } catch (ex) { console.error('populateLanguageList failed on toggle', ex); }
+			// If still empty, show a placeholder
+			const ulCheck = document.querySelector('#language-list');
+			if (ulCheck && ulCheck.children.length === 0) {
+				const placeholder = document.createElement('li');
+				placeholder.textContent = 'No languages available';
+				placeholder.style.opacity = '0.7';
+				ulCheck.appendChild(placeholder);
+			}
+			if (list.hidden) openList(); else closeList();
+		});
+
+		// keyboard: ESC closes
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape') closeList();
+		});
+
+	})();
 </script>
 
 	</body>
