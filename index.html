@@ -20,10 +20,10 @@
 				<!-- One -->
 					<section class="banner style1 orient-left content-align-left image-position-right fullscreen onload-image-fade-in onload-content-fade-right">
 						<div class="content">
-							<h1>Story</h1>
-							<p class="major">A (modular, highly tweakable) responsive one-page template designed by <a href="https://html5up.net">HTML5 UP</a> and released for free under the <a href="https://html5up.net/license">Creative Commons</a>.</p>
+							<h1 data-i18n="banner.title">Story</h1>
+							<p class="major" data-i18n="banner.description">A (modular, highly tweakable) responsive one-page template designed by <a href="https://html5up.net">HTML5 UP</a> and released for free under the <a href="https://html5up.net/license">Creative Commons</a>.</p>
 							<ul class="actions stacked">
-								<li><a href="#first" class="button big wide smooth-scroll-middle">Get Started</a></li>
+								<li><a href="#first" class="button big wide smooth-scroll-middle" data-i18n="banner.button">Get Started</a></li>
 							</ul>
 						</div>
 						<div class="image">
@@ -343,6 +343,15 @@
 
 			</div>
 
+		<!-- Language Switcher -->
+		<div id="language-switcher" style="position: fixed; top: 10px; right: 10px; z-index: 1000;">
+			<select id="language-select" style="padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+				<option value="en">English</option>
+				<option value="es">Español</option>
+				<option value="de">Deutsch</option>
+			</select>
+		</div>
+
 		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
 			<script src="assets/js/jquery.scrollex.min.js"></script>
@@ -351,6 +360,37 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script src="assets/js/i18next.min.js"></script>
+			<script src="assets/js/i18nextHttpBackend.min.js"></script>
+<script>
+  // Initialize i18next with backend plugin
+  i18next
+    .use(i18nextHttpBackend)
+    .init({
+      lng: 'en', // Default language
+      debug: true,
+      backend: {
+        loadPath: 'assets/locales/{{lng}}.json' // Path to translation files
+      }
+    }, function(err, t) {
+      if (err) return console.error('i18next initialization error:', err);
+      // Update content
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        el.innerHTML = i18next.t(el.getAttribute('data-i18n'));
+      });
+    });
+
+  // Language switcher functionality
+  document.getElementById('language-select').addEventListener('change', function() {
+    const selectedLang = this.value;
+    i18next.changeLanguage(selectedLang, function(err, t) {
+      if (err) return console.error('Something went wrong changing language:', err);
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        el.innerHTML = i18next.t(el.getAttribute('data-i18n'));
+      });
+    });
+  });
+</script>
 
 	</body>
 </html>
