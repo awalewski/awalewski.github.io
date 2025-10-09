@@ -6,7 +6,7 @@
 -->
 <html>
 	<head>
-		<title>Story by HTML5 UP</title>
+		<title>Villa Ruperto</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
@@ -40,7 +40,7 @@
 			list-style: none;
 			margin: 2.2rem 0 0 0;
 			padding: 6px;
-			background: rgba(94, 94, 94, 0.197);
+			background: rgba(228, 228, 228, 0.927);
 			/*border: 1px solid #ccc;*/
 			/*box-shadow: 0 4px 12px rgba(0,0,0,0.08);*/
 			border-radius: 6px;
@@ -54,7 +54,7 @@
 			cursor: pointer;
 		}
 		.language-list li:hover,
-		.language-list li[aria-selected="true"] { background: rgba(125, 125, 125, 0.558); }
+		.language-list li[aria-selected="true"] { background: rgba(134, 134, 134, 0.511); }
 		.language-list img { width: 2rem; height: 1.8rem; }
 		</style>
 	</head>
@@ -66,14 +66,14 @@
 				<!-- One -->
 					<section class="banner style1 orient-left content-align-left image-position-right fullscreen onload-image-fade-in onload-content-fade-right">
 						<div class="content">
-							<h1 data-i18n="banner.title">Story</h1>
-							<p class="major" data-i18n="banner.description">A (modular, highly tweakable) responsive one-page template designed by <a href="https://html5up.net">HTML5 UP</a> and released for free under the <a href="https://html5up.net/license">Creative Commons</a>.</p>
+							<h1 data-i18n="banner.title">Villa Ruperto</h1>
+							<p class="major" data-i18n="banner.description">Elegant Accommodations, Exceptional Facilities, Convenient Location</p>
 							<ul class="actions stacked">
-								<li><a href="#first" class="button big wide smooth-scroll-middle" data-i18n="banner.button">Get Started</a></li>
+								<li><a href="#first" class="button big wide smooth-scroll-middle" data-i18n="banner.button">Learn more!</a></li>
 							</ul>
 						</div>
 						<div class="image">
-							<img src="images/banner.jpg" alt="" />
+							<img src="images/IMG_5062.jpeg" alt="" />
 						</div>
 					</section>
 
@@ -87,7 +87,7 @@
 							</ul>
 						</div>
 						<div class="image">
-							<img src="images/spotlight01.jpg" alt="" />
+							<img src="images/IMG_4896.jpeg" alt="" />
 						</div>
 					</section>
 
@@ -101,7 +101,7 @@
 							</ul>
 						</div>
 						<div class="image">
-							<img src="images/spotlight02.jpg" alt="" />
+							<img src="images/IMG_5108.jpg" alt="" />
 						</div>
 					</section>
 
@@ -115,7 +115,7 @@
 							</ul>
 						</div>
 						<div class="image">
-							<img src="images/spotlight03.jpg" alt="" />
+							<img src="images/IMG_5111.jpg" alt="" />
 						</div>
 					</section>
 
@@ -130,7 +130,7 @@
 							<div class="gallery style2 medium lightbox onscroll-fade-in">
 								<article>
 									<a href="images/gallery/fulls/01.jpg" class="image">
-										<img src="images/gallery/thumbs/01.jpg" alt="" />
+										<img src="images/gallery/thumbs/01.jpg" alt="" style="max-height: 16em;"/>
 									</a>
 									<div class="caption">
 										<h3>Ipsum Dolor</h3>
@@ -383,7 +383,13 @@
 								<li><a href="#" class="icon brands style2 fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
 								<li><a href="#" class="icon style2 fa-envelope"><span class="label">Email</span></a></li>
 							</ul>
-							<p>&copy; Untitled. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+
+							<!-- Add a small footer utilities area including Impressum link -->
+							<nav aria-label="Footer legal" style="margin-top:1rem;">
+								<a href="#" id="impressum-toggle" class="button small">Impressum</a>
+								&nbsp; &nbsp;
+								<a href="#" id="privacy-toggle" class="button small">Privacy</a>
+							</nav>
 						</div>
 					</footer>
 
@@ -399,6 +405,53 @@
 			</ul>
 		</div>
 
+		<!-- Impressum section (hidden by default) -->
+		<section id="impressum" aria-hidden="true" style="display:none; position:fixed; inset:1rem 1rem 1rem 1rem; background:#fff; color:#000; z-index:10002; padding:1.25rem; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,0.25); max-width:40rem; overflow:auto;">
+			<header style="display:flex; justify-content:space-between; align-items:center;">
+				<h3 style="margin:0;">Impressum</h3>
+				<button id="impressum-close" aria-label="Close Impressum" style="background:transparent;border:0;font-size:1.25rem;cursor:pointer;">✕</button>
+			</header>
+			<dl style="margin-top:0.75rem;">
+				<dt>Provider</dt>
+				<dd><strong>[Owner Full Name]</strong></dd>
+
+				<dt>Address</dt>
+				<dd>[Street Address]<br/>[Postal code] [City]<br/>[Country]</dd>
+
+				<dt>Contact</dt>
+				<dd>Email: <a href="mailto:owner@example.com">owner@example.com</a><br/>Phone: +00 000 000 000</dd>
+
+				<dt>Company / Registration</dt>
+				<dd>Company registration / VAT ID: <em>(if applicable, add here)</em></dd>
+
+				<dt>Responsible for content</dt>
+				<dd>[Name of responsible person]</dd>
+
+				<dt>Hosting provider</dt>
+				<dd>[Hosting company name], [host address]</dd>
+			</dl>
+
+			<p style="font-size:0.9rem; margin-top:0.5rem;">
+				This site is a simple informational landing page for offering accommodation. Bookings are made directly by contacting the owner. No online payment or e-commerce is performed here. The information above is provided to make the provider identifiable and contactable.
+			</p>
+		</section>
+
+		<!-- Privacy section (hidden by default) -->
+		<section id="privacy" aria-hidden="true" style="display:none; position:fixed; inset:1rem 1rem 1rem 1rem; background:#fff; color:#000; z-index:10002; padding:1.25rem; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,0.25); max-width:40rem; overflow:auto;">
+			<header style="display:flex; justify-content:space-between; align-items:center;">
+				<h3 style="margin:0;">Privacy</h3>
+				<button id="privacy-close" aria-label="Close Privacy" style="background:transparent;border:0;font-size:1.25rem;cursor:pointer;">✕</button>
+			</header>
+
+			<p style="font-size:0.95rem; color:#444; margin-top:1.5rem;">
+				This website does not use cookies, analytics, or third‑party tracking services, and it does not automatically collect personal data from visitors. If features that collect personal data (e.g., analytics, external booking systems, payment processing) are added in the future, this privacy notice will be updated and you will be informed where required by law.
+			</p>
+
+			<p style="font-size:0.9rem; color:#444;">
+				Visitor rights: If personal data is processed (for example, if you send an email), you have the right to request access, correction, deletion, restriction of processing, and portability where applicable. To exercise these rights or for questions about privacy, contact the owner of the site as mentioned in the Impressum.
+			</p>
+		</section>
+
 		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
 			<script src="assets/js/jquery.scrollex.min.js"></script>
@@ -409,13 +462,15 @@
 			<script src="assets/js/main.js"></script>
 			<script src="assets/js/i18next.min.js"></script>
 			<script src="assets/js/i18nextHttpBackend.min.js"></script>
+
 <script>
 	// Languages we support and their metadata
 	(function() {
 		const languages = [
 			{ code: 'en', name: 'English', flag: 'images/flags/en.png' },
 			{ code: 'es', name: 'Español', flag: 'images/flags/es.png' },
-			{ code: 'de', name: 'Deutsch', flag: 'images/flags/de.png' }
+			{ code: 'de', name: 'Deutsch', flag: 'images/flags/de.png' },
+			{ code: 'nl', name: 'Nederlands', flag: 'images/flags/nl.png' }
 		];
 
 		const storageKey = 'siteLanguage';
@@ -539,6 +594,67 @@
 			if (e.key === 'Escape') closeList();
 		});
 
+	})();
+</script>
+
+<!-- Impressum Toggle -->
+<script>
+	(function(){
+		const toggle = document.getElementById('impressum-toggle');
+		const panel = document.getElementById('impressum');
+		const closeBtn = document.getElementById('impressum-close');
+
+		if (!toggle || !panel) return;
+
+		function openPanel() {
+			panel.style.display = 'block';
+			panel.setAttribute('aria-hidden', 'false');
+			// trap focus lightly by focusing close button
+			closeBtn.focus();
+			document.addEventListener('keydown', onKeyDown);
+		}
+		function closePanel() {
+			panel.style.display = 'none';
+			panel.setAttribute('aria-hidden', 'true');
+			toggle.focus();
+			document.removeEventListener('keydown', onKeyDown);
+		}
+		function onKeyDown(e) {
+			if (e.key === 'Escape') closePanel();
+		}
+
+		toggle.addEventListener('click', function(e){ e.preventDefault(); openPanel(); });
+		closeBtn.addEventListener('click', function(e){ e.preventDefault(); closePanel(); });
+	})();
+</script>
+<!-- Privacy Toggle -->
+<script>
+	(function(){
+		const toggle = document.getElementById('privacy-toggle');
+		const panel = document.getElementById('privacy');
+		const closeBtn = document.getElementById('privacy-close');
+
+		if (!toggle || !panel) return;
+
+		function openPanel() {
+			panel.style.display = 'block';
+			panel.setAttribute('aria-hidden', 'false');
+			// trap focus lightly by focusing close button
+			closeBtn.focus();
+			document.addEventListener('keydown', onKeyDown);
+		}
+		function closePanel() {
+			panel.style.display = 'none';
+			panel.setAttribute('aria-hidden', 'true');
+			toggle.focus();
+			document.removeEventListener('keydown', onKeyDown);
+		}
+		function onKeyDown(e) {
+			if (e.key === 'Escape') closePanel();
+		}
+
+		toggle.addEventListener('click', function(e){ e.preventDefault(); openPanel(); });
+		closeBtn.addEventListener('click', function(e){ e.preventDefault(); closePanel(); });
 	})();
 </script>
 
